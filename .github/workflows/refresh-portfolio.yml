@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/refresh-portfolio.yml"
+      - ".github/scripts/refresh_portfolio.py"
 
 permissions:
   contents: write
