@@ -1,0 +1,26 @@
+name: Refresh Satyendra Portfolio
+
+on:
+  push:
+    paths:
+      - ".github/workflows/refresh-portfolio.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@v4
+
+      - name: Update profile and regenerate Resume
+        run: |
+          set -euo pipefail
+          python .github/scripts/refresh_portfolio.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html Resume.pdf Resume.html
+          git commit -m "Refresh professional portfolio and Resume"
+          git push
